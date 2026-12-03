@@ -22,6 +22,7 @@ import {
 import { formatServicePrice } from "@/data/services";
 
 const SESSION_KEY = "fsj-admin-demo-session";
+const ADMIN_PIN = "123456";
 
 type StatusFilter = "all" | BookingStatus;
 
@@ -58,7 +59,6 @@ export default function AdminDashboard() {
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [contactMessages, setContactMessages] = useState<ContactMessage[]>([]);
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
-  const configuredPin = process.env.NEXT_PUBLIC_ADMIN_PIN;
 
   const refreshDashboardData = useCallback(() => {
     try {
@@ -124,14 +124,7 @@ export default function AdminDashboard() {
     event.preventDefault();
     setLoginError("");
 
-    if (!configuredPin) {
-      setLoginError(
-        "Set NEXT_PUBLIC_ADMIN_PIN in .env.local and restart the development server.",
-      );
-      return;
-    }
-
-    if (pin !== configuredPin) {
+    if (pin !== ADMIN_PIN) {
       setLoginError("Incorrect demo PIN.");
       return;
     }
@@ -241,9 +234,9 @@ export default function AdminDashboard() {
           </button>
 
           <p className="mt-5 text-xs leading-5 text-slate-500">
-            Demo only: this frontend PIN is visible in the browser bundle and
-            does not provide real access security. Booking data stays in this
-            browser.
+            Demo only: change ADMIN_PIN in the source to use a different PIN.
+            This frontend PIN is visible in the browser bundle and does not
+            provide real access security. Booking data stays in this browser.
           </p>
         </form>
       </main>

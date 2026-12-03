@@ -22,13 +22,7 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Booking demo
 
-Service bookings, simulated payments, and contact messages are stored in the browser's local storage. Open `/admin` to review bookings and contact messages; the demo PIN is read from `.env.local`:
-
-```env
-NEXT_PUBLIC_ADMIN_PIN=your-demo-pin
-```
-
-Copy `.env.example` to `.env.local`, set a demo PIN, and restart the development server. This frontend-only PIN is included in the browser bundle and is not secure authentication. No real payment is processed, and browser-stored bookings are not shared across devices.
+Service bookings, simulated payments, and contact messages are stored in the browser's local storage. Open `/admin` to review bookings and contact messages. The demo PIN is set by the `ADMIN_PIN` constant in `src/app/components/sections/admin/Admin-dashboard.tsx` (default: `123456`); change that constant to use a different demo PIN. This frontend-only PIN is included in the browser bundle and is not secure authentication. No real payment is processed, and browser-stored bookings are not shared across devices.
 
 ## Learn More
 
