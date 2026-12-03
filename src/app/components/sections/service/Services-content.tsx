@@ -389,6 +389,10 @@ export default function ServicesContent() {
             <h2 className="text-3xl font-extrabold text-[#102B69] sm:text-4xl">
               Stories from Our Participants
             </h2>
+
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-slate-500">
+              Hear from those who have taken the leap and transformed their
+            </p>
           </div>
 
           <div className="grid gap-6 md:grid-cols-3">
@@ -396,16 +400,22 @@ export default function ServicesContent() {
               {
                 quote:
                   "The mentoring session helped me get clearer about my career direction and the next steps I can take.",
+                name: "Budi Septyan",
+                role: "Mahasiswa",
                 service: "Career Mentoring",
               },
               {
                 quote:
                   "The review gave me a fresh perspective on how to present my experience more clearly on my CV and LinkedIn.",
+                name: "Sarah Sekar",
+                role: "Mahasiswa",
                 service: "CV & LinkedIn Review",
               },
               {
                 quote:
                   "The assessment helped me reflect on my strengths and explore career paths that may suit me.",
+                name: "Agus Hapsah",
+                role: "HR",
                 service: "Interest & Talent Test",
               },
             ].map((testimonial, index) => (
@@ -429,14 +439,14 @@ export default function ServicesContent() {
                 </p>
                 <div className="mt-6 border-t border-slate-100 pt-4">
                   <p className="text-sm font-bold text-[#102B69]">
-                    Sample participant
+                    {testimonial.name}
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500">
+                    {testimonial.role}
                   </p>
                   <p className="mt-1 text-xs text-slate-500">
                     {testimonial.service}
                   </p>
-                  <span className="mt-3 inline-flex rounded-full bg-[#FFF5D6] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#102B69]">
-                    Sample
-                  </span>
                 </div>
               </motion.article>
             ))}

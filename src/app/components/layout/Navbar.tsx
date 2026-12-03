@@ -80,7 +80,8 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-slate-100 bg-white/95 backdrop-blur-md">
+    <>
+      <header className="sticky top-0 z-50 w-full border-b border-slate-100 bg-white/95 backdrop-blur-md">
       <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-8">
         <Link href="/" className="group flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#102B69] transition-transform duration-300 group-hover:rotate-[-6deg]">
@@ -134,6 +135,7 @@ export default function Navbar() {
           {isOpen ? <X size={25} /> : <Menu size={25} />}
         </button>
       </nav>
+      </header>
 
       <button
         aria-label="Close mobile navigation"
@@ -152,7 +154,7 @@ export default function Navbar() {
         aria-label="Mobile navigation"
         aria-hidden={!isOpen}
         aria-modal="true"
-        className={`fixed inset-y-0 right-0 z-[70] flex h-dvh w-80 max-w-[85vw] flex-col bg-white shadow-2xl transition-transform duration-300 ease-in-out md:hidden ${
+        className={`fixed inset-y-0 right-0 z-[70] flex h-dvh w-80 max-w-[85vw] flex-col bg-white shadow-2xl transition-transform duration-300 ease-out will-change-transform md:hidden ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
         inert={!isOpen}
@@ -207,6 +209,6 @@ export default function Navbar() {
           </p>
         </div>
       </aside>
-    </header>
+    </>
   );
 }
