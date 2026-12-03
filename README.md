@@ -20,6 +20,16 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Booking demo
+
+Service bookings, simulated payments, and contact messages are stored in the browser's local storage. Open `/admin` to review bookings and contact messages; the demo PIN is read from `.env.local`:
+
+```env
+NEXT_PUBLIC_ADMIN_PIN=your-demo-pin
+```
+
+Copy `.env.example` to `.env.local`, set a demo PIN, and restart the development server. This frontend-only PIN is included in the browser bundle and is not secure authentication. No real payment is processed, and browser-stored bookings are not shared across devices.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
