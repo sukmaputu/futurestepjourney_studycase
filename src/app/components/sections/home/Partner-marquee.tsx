@@ -46,6 +46,7 @@ export default function PartnerMarquee() {
                     width={180}
                     height={80}
                     unoptimized
+                    loading="lazy"
                     className="max-h-16 w-auto max-w-[176px] object-contain opacity-75 transition-all duration-300 hover:scale-110 hover:opacity-100 sm:max-h-[72px] sm:max-w-[216px]"
                   />
                 </div>

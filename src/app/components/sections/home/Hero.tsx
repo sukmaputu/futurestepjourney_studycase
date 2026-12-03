@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 
 const slides = [
@@ -63,13 +64,19 @@ export default function Hero() {
         {slides.map((slide, index) => (
           <div
             key={slide.label}
-            className={`absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ${
+            className={`absolute inset-0 transition-opacity duration-1000 ${
               active === index ? "opacity-100" : "opacity-0"
-            }`}
-            style={{
-              backgroundImage: `url('${slide.image}?auto=format&fit=crop&w=2000&q=85')`,
-            }}
-          />
+            }`}>
+            <Image
+              alt=""
+              className="object-cover object-center"
+              fill
+              loading={index === active ? "eager" : "lazy"}
+              sizes="100vw"
+              src={`${slide.image}?auto=format&fit=crop&w=2000&q=85`}
+              unoptimized
+            />
+          </div>
         ))}
 
         {/* Dark Overlay */}
@@ -129,12 +136,17 @@ export default function Hero() {
                     ? "h-[154px] -translate-y-2 border-2 border-[#F5C542] sm:h-[200px] lg:h-[230px] lg:-translate-y-4"
                     : "h-[134px] border border-white/30 opacity-75 hover:-translate-y-1 hover:opacity-100 sm:h-[170px] lg:h-[190px] lg:hover:-translate-y-2"
                 }`}>
-                <div
-                  className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover/card:scale-110"
-                  style={{
-                    backgroundImage: `url('${slide.image}?auto=format&fit=crop&w=500&q=80')`,
-                  }}
-                />
+                <div className="absolute inset-0 transition-transform duration-700 group-hover/card:scale-110">
+                  <Image
+                    alt=""
+                    className="object-cover object-center"
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 640px) 33vw, 25vw"
+                    src={`${slide.image}?auto=format&fit=crop&w=500&q=80`}
+                    unoptimized
+                  />
+                </div>
 
                 <div className="absolute inset-0 bg-gradient-to-t from-[#071A42] via-[#071A42]/20 to-transparent" />
 

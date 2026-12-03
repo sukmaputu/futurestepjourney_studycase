@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
+import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowUpRight,
@@ -19,7 +21,17 @@ import {
   formatServicePrice,
   type Service,
 } from "@/data/services";
-import BookingDialog from "./Booking-dialog";
+const BookingDialog = dynamic(() => import("./Booking-dialog"), {
+  loading: () => (
+    <div
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
+      role="status">
+      <p className="rounded-xl bg-white px-5 py-4 text-sm font-semibold text-[#102B69]">
+        Loading booking form...
+      </p>
+    </div>
+  ),
+});
 
 const TYPING_TEXT = "Your Future.";
 
@@ -107,11 +119,13 @@ export default function ServicesContent() {
 
       <section className="relative isolate flex min-h-[calc(100svh-5rem)] items-center overflow-hidden bg-[#F8FAFC] px-6 pb-16 pt-24 sm:pb-20 sm:pt-32">
         {/* Background Image */}
-        <div
-          className="absolute inset-0 -z-20 bg-cover bg-center bg-no-repeat opacity-70"
-          style={{
-            backgroundImage: "url('/banner.jpg')",
-          }}
+        <Image
+          alt=""
+          className="absolute inset-0 -z-20 object-cover object-center opacity-70"
+          fill
+          loading="eager"
+          sizes="100vw"
+          src="/banner.jpg"
         />
 
         {/* Black Overlay */}
@@ -304,9 +318,13 @@ export default function ServicesContent() {
 
       {/* HOW IT WORKS */}
       <section className="relative isolate flex min-h-[calc(100svh-5rem)] items-center overflow-hidden px-6 py-20 sm:py-24">
-        <div
-          className="absolute inset-0 -z-20 bg-cover bg-center bg-no-repeat opacity-70"
-          style={{ backgroundImage: "url('/banner1.jpg')" }}
+        <Image
+          alt=""
+          className="absolute inset-0 -z-20 object-cover object-center opacity-70"
+          fill
+          loading="lazy"
+          sizes="100vw"
+          src="/banner1.jpg"
         />
         <div className="absolute inset-0 -z-10 bg-[#102B69]/50" />
 

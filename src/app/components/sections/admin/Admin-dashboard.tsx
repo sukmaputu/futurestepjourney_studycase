@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { LogOut, ShieldCheck } from "lucide-react";
+import { Eye, EyeOff, LogOut, ShieldCheck } from "lucide-react";
 
 import {
   getBookingStatusLabel,
@@ -52,6 +52,7 @@ const statusClassNames: Record<BookingStatus, string> = {
 export default function AdminDashboard() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [pin, setPin] = useState("");
+  const [isPinVisible, setIsPinVisible] = useState(false);
   const [loginError, setLoginError] = useState("");
   const [dashboardError, setDashboardError] = useState("");
   const [bookings, setBookings] = useState<Booking[]>([]);
@@ -202,17 +203,30 @@ export default function AdminDashboard() {
             browser.
           </p>
 
-          <label className="mt-6 block text-sm font-semibold text-slate-700">
+          <label
+            className="mt-6 block text-sm font-semibold text-slate-700"
+            htmlFor="admin-pin">
             Demo PIN
+          </label>
+          <div className="relative mt-2">
             <input
+              id="admin-pin"
               autoComplete="current-password"
-              className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-[#2563EB] focus:ring-2 focus:ring-blue-100"
+              className="w-full rounded-xl border border-slate-200 px-4 py-3 pr-12 text-sm outline-none transition focus:border-[#2563EB] focus:ring-2 focus:ring-blue-100"
               onChange={(event) => setPin(event.target.value)}
               required
-              type="password"
+              type={isPinVisible ? "text" : "password"}
               value={pin}
             />
-          </label>
+            <button
+              aria-label={isPinVisible ? "Hide PIN" : "Show PIN"}
+              aria-pressed={isPinVisible}
+              className="absolute inset-y-0 right-0 flex items-center px-4 text-slate-500 transition hover:text-[#2563EB]"
+              onClick={() => setIsPinVisible((visible) => !visible)}
+              type="button">
+              {isPinVisible ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
+          </div>
 
           {loginError && (
             <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
