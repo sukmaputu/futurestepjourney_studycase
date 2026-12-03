@@ -22,7 +22,7 @@ import {
 import { formatServicePrice } from "@/data/services";
 
 const SESSION_KEY = "fsj-admin-demo-session";
-const ADMIN_PIN = "123456";
+const ADMIN_PIN = "admin123";
 
 type StatusFilter = "all" | BookingStatus;
 
@@ -205,7 +205,7 @@ export default function AdminDashboard() {
             <input
               id="admin-pin"
               autoComplete="current-password"
-              className="w-full rounded-xl border border-slate-200 px-4 py-3 pr-12 text-sm outline-none transition focus:border-[#2563EB] focus:ring-2 focus:ring-blue-100"
+              className="w-full rounded-xl border border-slate-200 px-4 py-3 pr-12 text-sm text-black outline-none transition placeholder:text-black focus:border-[#2563EB] focus:ring-2 focus:ring-blue-100"
               onChange={(event) => setPin(event.target.value)}
               required
               type={isPinVisible ? "text" : "password"}
